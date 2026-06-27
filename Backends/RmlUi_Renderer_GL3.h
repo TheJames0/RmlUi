@@ -28,6 +28,9 @@ public:
 	// Draws the result to the backbuffer and restores OpenGL state.
 	void EndFrame();
 
+	// Set a custom framebuffer to render into instead of the default backbuffer (0).
+	void SetTargetFramebuffer(unsigned int fbo) { m_targetFramebuffer = fbo; }
+
 	// Optional, can be used to clear the active framebuffer.
 	void Clear();
 
@@ -106,6 +109,8 @@ private:
 	int viewport_offset_y = 0;
 
 	Rml::CompiledGeometryHandle fullscreen_quad_geometry = {};
+
+	unsigned int m_targetFramebuffer = 0;
 
 	Rml::UniquePtr<const Gfx::ProgramData> program_data;
 
